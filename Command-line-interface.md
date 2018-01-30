@@ -18,7 +18,7 @@ pchain-cli block get 1, 10
 
 Example:
 
-pchain-cli validator list //当后面不带参数时默认参数为all
+pchain-cli validator list //当后面不带参数时，默认参数为all，列出当前所有的validator
 
 pchain-cli validator list 0x73xxxx23 
 
