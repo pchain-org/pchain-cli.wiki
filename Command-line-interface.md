@@ -61,3 +61,13 @@ Here are the commands:
 
     pchain-cli validator accept 0x73xxxx23
 
+
+## 3, Account related
+
+### 3.1 **account getbalance address**
+
+获取账号余额
+
+举例：
+
+    pchain-cli account getbalance 0x73xxxx23
