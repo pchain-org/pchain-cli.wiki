@@ -57,6 +57,8 @@ Here are the commands:
 
 ### 2.5 **validator accept address**
 
+接受某个账户对Validator权限的申请
+
 举例:
 
     pchain-cli validator accept 0x73xxxx23
