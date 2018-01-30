@@ -5,6 +5,8 @@ Here are the commands:
 
 ### 1.1 **block get StartBlock[,EndBlock]**
 
+获取Ethermint共识部分的区块信息
+
 Example:
 
 pchain-cli block get 1
@@ -16,6 +18,8 @@ pchain-cli block get 1, 10
 
 ### 2.1 **validator list [all | address]**
 
+列出当前的Validator
+
 Example:
 
 pchain-cli validator list //当后面不带参数时，默认参数为all，列出当前所有的validator
@@ -25,6 +29,8 @@ pchain-cli validator list 0x73xxxx23
 
 ### 2.2 **validator candidates**
 
+列出当前申请进行 {加入，更改抵押金，退出} 操作的账号
+
 Example:
 
 pchain-cli validator candidates
@@ -32,12 +38,16 @@ pchain-cli validator candidates
 
 ### 2.3 **validator join amount**
 
+申请加入Validator，或者增加amount数量的抵押金
+
 Example:
 
 pchain-cli validator join 100 
 
 
-### 2.4 **validator withdraw [all | quantity]**
+### 2.4 **validator withdraw [all | amount]**
+
+申请退出Validator，或者撤出amount数量的抵押金
 
 Example:
 
