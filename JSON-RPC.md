@@ -56,7 +56,7 @@ Send validator operation to chain
 1. `epoch `, int - epoch number to apply these applications
 2. `key`, string - the pubkey of this account who/which applies
 3. `power`, int - vote power 
-4. `flag`, string - `"join"` or `"withdraw"` opertion
+4. `flag`, string - `"join"` or `"withdraw"` or "accept" opertion
 
 ```js
 params: [
