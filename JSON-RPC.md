@@ -6,7 +6,7 @@ JSON-RPC methods:
 
 * [tdm_getBlock](#tdm_getBlock)
 * [eth_sendValidatorMessage](#eth_sendValidatorMessage)
-* [eth_getValidators](#eth_getValidators)
+* [tdm_getValidator](#tdm_getValidator)
 * [eth_getBalance](#eth_getBalance)
 
 
@@ -56,7 +56,7 @@ Send validator operation to chain
 1. `epoch `, int - epoch number to apply these applications
 2. `key`, string - the pubkey of this account who/which applies
 3. `power`, int - vote power 
-4. `flag`, string - `"join"` or `"withdraw"` or "accept" opertion
+4. `action`, string - `"join"` or `"withdraw"` or "accept" opertion
 
 ```js
 params: [
@@ -86,9 +86,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_sendValidatorMessage","param
 
 ***
 
-#### eth_getValidators
+#### tdm_getValidator
 
-get validator and epoch information from chain; it will also if the validator is a candidate who applied one operation
+get validator and epoch information from chain; it will also show whether the validator is a candidate who applied one operation
 
 
 ##### Parameters
@@ -108,7 +108,7 @@ params: [
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getValidators","params":["7EFF122B94897EA5B0E2A9ABF47B86337FAFEBDC"],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getValidator","params":["7EFF122B94897EA5B0E2A9ABF47B86337FAFEBDC"],"id":1}'
 
 // Result
 {
