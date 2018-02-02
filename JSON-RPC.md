@@ -18,7 +18,7 @@ get block information from chain
 
 ##### Parameters
 
-1. `blockNumber`, startBlock[,endBlock] - the start block number and end block number; only supply `"startBlock"` means get one block information
+1. `blockNumber`, int - the block number of which block to get
 
 ```js
 params: [
