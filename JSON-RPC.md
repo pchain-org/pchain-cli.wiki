@@ -5,7 +5,7 @@ Default url is http://localhost:6969
 JSON-RPC methods:
 
 * [tdm_getBlock](#tdm_getBlock)
-* [eth_sendValidatorMessage](#eth_sendValidatorMessage)
+* [tdm_sendValidatorMessage](#tdm_sendValidatorMessage)
 * [tdm_getValidator](#tdm_getValidator)
 * [eth_getBalance](#eth_getBalance)
 
@@ -46,7 +46,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getBlock","params":["10"],"i
 
 ***
 
-#### eth_sendValidatorMessage
+#### tdm_sendValidatorMessage
 
 Send validator operation to chain
 
