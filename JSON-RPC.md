@@ -53,15 +53,15 @@ Send validator operation to chain
 
 ##### Parameters
 
-1. `epoch `, int - epoch number to apply these applications
-2. `key`, string - the pubkey of this account who/which applies
+1. `from`, address - the address who applies
+2. `epoch `, int - epoch number to apply these applications
 3. `power`, int - vote power 
 4. `action`, string - `"join"` or `"withdraw"` or "accept" opertion
 
 ```js
 params: [
+   "0x7eff122b94897ea5b0e2a9abf47b86337fafebdc",
    "100",
-   "CDCFA665632DFA1030C09F3473A44745D75F59F20FF477848FACA503C0ACC233",
    "10",
    "join",
 ]
@@ -74,7 +74,7 @@ params: [
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"eth_sendValidatorMessage","params":["100", "CDCFA665632DFA1030C09F3473A44745D75F59F20FF477848FACA503C0ACC233", "10", "join"],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_sendValidatorMessage","params":["0x7eff122b94897ea5b0e2a9abf47b86337fafebdc", "100", "10", "join"],"id":1}'
 
 // Result
 {
