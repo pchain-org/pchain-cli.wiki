@@ -53,17 +53,19 @@ Send validator operation to chain
 
 ##### Parameters
 
-1. `from`, address - the address who applies
+1. `from`, address - the address who triggers the action
 2. `epoch `, int - epoch number to apply these applications
 3. `power`, int - vote power 
-4. `action`, string - `"join"` or `"withdraw"` or "accept" opertion
+4. `action`, string - `"join"` or `"withdraw"` or `"accept"` or `"reject"` opertion
+5. `target`, address - when the `"action"` is `"accept"` opertion, the `"target"` means the validator to be accepted; otherwise this parameter will be ignored.
 
 ```js
 params: [
    "0x7eff122b94897ea5b0e2a9abf47b86337fafebdc",
-   "100",
-   "10",
+   100,
+   10,
    "join",
+   ""
 ]
 ```
 
@@ -74,7 +76,7 @@ params: [
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"eth_sendValidatorMessage","params":["0x7eff122b94897ea5b0e2a9abf47b86337fafebdc", "100", "10", "join"],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_sendValidatorMessage","params":["0x7eff122b94897ea5b0e2a9abf47b86337fafebdc", 100, 10, "join", ""],"id":1}'
 
 // Result
 {
