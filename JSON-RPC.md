@@ -87,7 +87,7 @@ get current epoch from chain
 
 ##### Parameters
 
-`epoch`, int - epoch number to retrieve detail about
+1. `epoch`, int - epoch number to retrieve detail about
 
 ```js
 params: [
@@ -124,7 +124,12 @@ Send validator operation to chain
 1. `from`, address - the address who triggers the action
 2. `epoch `, int - epoch number to apply these applications
 3. `power`, int - vote power 
-4. `action`, string - `"join"` or `"withdraw"` or `"accept"` or `"reject"` opertion
+4. `action`, string - `"join"` or `"withdraw"` or `"accept"` or `"reject"` opertion. 
+
+`"join"` means put `"power"` amount of balance to be locked to be a validator, `"withdraw"` means withdraw `"power"` amount from locked asset to balance. `"accept"` means one validator accept one account's `"join"` or `"withdraw"` operation
+
+if `"withdraw"` operation has been accept, the locked asset will be freed 2 epoches after the applied epoch
+
 5. `hash`, tx hash - when the `"action"` is `"accept"` opertion, the `"hash"` means the tx-hash with which validator send the `"join"` or `"withdraw"` application; otherwise this parameter will be ignored.
 
 ```js
@@ -189,11 +194,11 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getUnconfirmedValidatorsOper
 
 **(not implemented yet)**
 
-get confirmed(voted) validator operations in specific epoch from chain
+get confirmed(voted) validator operations in specific epoch from chain.
 
 ##### Parameters
 
-`epoch`, int - the epoch number which the validator operation applies for
+1. `epoch`, int - the epoch number which the validator operation applies for
 
 ```js
 params: [
@@ -208,7 +213,7 @@ params: [
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getConfirmedValidatorsOperation","params":["10"],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getConfirmedValidatorsOperation","params":["1"],"id":1}'
 
 // Result
 {
@@ -224,14 +229,13 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getConfirmedValidatorsOperat
 
 **(not implemented yet)**
 
-get validator and epoch information from chain; it will also show whether the validator is a candidate who applied one operation
+get validator information in specific epoch from chain
 
 
 ##### Parameters
 
-1. `address` -  the validator address, value will be [all, address]; when the field is empty, it means `"all"`
-
-1. `epoch`, int - the validator information of the specific epoch
+1. `address` -  the validator address
+2. `epoch`, int - the validator information of the specific epoch
 
 ```js
 params: [
@@ -242,7 +246,7 @@ params: [
 
 ##### Returns
 
-`result`, string - validator information
+`result`, string - validator information, such as power, pubkey 
 
 ##### Example
 ```js
