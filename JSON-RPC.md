@@ -4,10 +4,14 @@ Default url is http://localhost:6969
 
 JSON-RPC methods:
 
-* [tdm_getBlock](#tdm_getBlock)
-* [tdm_sendValidatorMessage](#tdm_sendValidatorMessage)
-* [tdm_getValidator](#tdm_getValidator)
-* [eth_getBalance](#eth_getBalance)
+* [tdm_getBlock](#tdm_getblock)
+* [tdm_getCurrentEpochNumber](#tdm_getcurrentepochnumber)
+* [tdm_getEpoch](#tdm_getepoch)
+* [tdm_sendValidatorMessage](#tdm_sendvalidatormessage)
+* [tdm_getUnconfirmedValidatorsOperation](#tdm_getunconfirmedvalidatorsoperation)
+* [tdm_getConfirmedValidatorsOperation](#tdm_getconfirmedvalidatorsoperation)
+* [tdm_getValidator](#tdm_getvalidator)
+* [eth_getBalance](#eth_getbalance)
 
 
 ***
@@ -43,6 +47,70 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getBlock","params":["10"],"i
 }
 ```
 
+***
+
+#### tdm_getCurrentEpochNumber
+
+**(not implemented yet)**
+
+get current epoch from chain
+
+##### Parameters
+
+none
+
+##### Returns
+
+`epochNumber`, int - current epoch number
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getCurrentEpochNumber","params":[],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "{epochNumber: 1}"
+}
+```
+
+
+***
+
+#### tdm_getEpoch
+
+**(not implemented yet)**
+
+get current epoch from chain
+
+##### Parameters
+
+`epoch`, int - epoch number to retrieve detail about
+
+```js
+params: [
+   "1",
+]
+```
+
+##### Returns
+
+`result`, string - detail of the specific epoch
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getEpoch","params":["1"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "{epochNumber: 1}"
+}
+```
 
 ***
 
@@ -57,7 +125,7 @@ Send validator operation to chain
 2. `epoch `, int - epoch number to apply these applications
 3. `power`, int - vote power 
 4. `action`, string - `"join"` or `"withdraw"` or `"accept"` or `"reject"` opertion
-5. `target`, address - when the `"action"` is `"accept"` opertion, the `"target"` means the validator to be accepted; otherwise this parameter will be ignored.
+5. `hash`, tx hash - when the `"action"` is `"accept"` opertion, the `"hash"` means the tx-hash with which validator send the `"join"` or `"withdraw"` application; otherwise this parameter will be ignored.
 
 ```js
 params: [
@@ -88,7 +156,73 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_sendValidatorMessage","param
 
 ***
 
+#### tdm_getUnconfirmedValidatorsOperation
+
+**(not implemented yet)**
+
+get unconfirmed validation operation from chain
+
+##### Parameters
+
+none
+
+##### Returns
+
+`result`, string - all unconfirmed validator operations
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getUnconfirmedValidatorsOperation","params":[],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "{[validator:{}...]}"
+}
+```
+
+***
+
+#### tdm_getConfirmedValidatorsOperation
+
+**(not implemented yet)**
+
+get confirmed(voted) validator operations in specific epoch from chain
+
+##### Parameters
+
+`epoch`, int - the epoch number which the validator operation applies for
+
+```js
+params: [
+   "1",
+]
+```
+
+##### Returns
+
+`result`, string - all confirmed validator operations in the specific epoch
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getConfirmedValidatorsOperation","params":["10"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "{[validator:{}...]}"
+}
+```
+
+***
+
 #### tdm_getValidator
+
+**(not implemented yet)**
 
 get validator and epoch information from chain; it will also show whether the validator is a candidate who applied one operation
 
@@ -97,9 +231,12 @@ get validator and epoch information from chain; it will also show whether the va
 
 1. `address` -  the validator address, value will be [all, address]; when the field is empty, it means `"all"`
 
+1. `epoch`, int - the validator information of the specific epoch
+
 ```js
 params: [
    "7EFF122B94897EA5B0E2A9ABF47B86337FAFEBDC",
+   "1",
 ]
 ```
 
@@ -110,7 +247,7 @@ params: [
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getValidator","params":["7EFF122B94897EA5B0E2A9ABF47B86337FAFEBDC"],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getValidator","params":["7EFF122B94897EA5B0E2A9ABF47B86337FAFEBDC", "1"],"id":1}'
 
 // Result
 {
