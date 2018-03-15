@@ -97,7 +97,7 @@ params: [
 
 ##### Returns
 
-`result`, string - detail of the specific epoch
+`result`, string - detail of the specific epoch, such as validators, start block, end block, reward per block
 
 ##### Example
 ```js
