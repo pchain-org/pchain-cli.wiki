@@ -51,7 +51,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getBlock","params":["10"],"i
 
 #### tdm_getCurrentEpochNumber
 
-get current epoch from chain
+get current epoch number from chain
 
 ##### Parameters
 
