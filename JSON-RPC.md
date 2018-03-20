@@ -79,13 +79,11 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getCurrentEpochNumber","para
 
 #### tdm_getEpoch
 
-**(not implemented yet)**
-
 get current epoch from chain
 
 ##### Parameters
 
-1. `epoch`, int - epoch number to retrieve detail about
+1. `number`, int - epoch number to retrieve detail about
 
 ```js
 params: [
@@ -100,13 +98,13 @@ params: [
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getEpoch","params":["1"],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getEpoch","params":[1],"id":1}'
 
 // Result
 {
   "id":1,
   "jsonrpc": "2.0",
-  "result": "{epochNumber: 1}"
+  "result": "{"epoch": {"RS": {},"Number": 0,"RewardPerBlock": 0,...}}"
 }
 ```
 
