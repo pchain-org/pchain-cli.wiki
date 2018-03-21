@@ -159,8 +159,6 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_sendValidatorMessage","param
 
 #### tdm_getUnconfirmedValidatorsOperation
 
-**(not implemented yet)**
-
 get unconfirmed validation operation from chain
 
 ##### Parameters
@@ -188,8 +186,6 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getUnconfirmedValidatorsOper
 
 #### tdm_getConfirmedValidatorsOperation
 
-**(not implemented yet)**
-
 get confirmed(voted) validator operations in specific epoch from chain.
 
 ##### Parameters
@@ -209,7 +205,7 @@ params: [
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getConfirmedValidatorsOperation","params":["1"],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getConfirmedValidatorsOperation","params":[1],"id":1}'
 
 // Result
 {
@@ -222,8 +218,6 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getConfirmedValidatorsOperat
 ***
 
 #### tdm_getValidator
-
-**(not implemented yet)**
 
 get validator information in specific epoch from chain
 
@@ -247,7 +241,7 @@ params: [
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getValidator","params":["7EFF122B94897EA5B0E2A9ABF47B86337FAFEBDC", "1"],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getValidator","params":["7EFF122B94897EA5B0E2A9ABF47B86337FAFEBDC", 1],"id":1}'
 
 // Result
 {
