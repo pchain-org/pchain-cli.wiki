@@ -11,7 +11,7 @@ JSON-RPC methods:
 * [tdm_getUnconfirmedValidatorsOperation](#tdm_getunconfirmedvalidatorsoperation)
 * [tdm_getConfirmedValidatorsOperation](#tdm_getconfirmedvalidatorsoperation)
 * [tdm_getValidator](#tdm_getvalidator)
-* [chain_createChildChain](#chain_createChildChain)
+* [chain_createChildChain](#chain_createchildchain)
 * [eth_getBalance](#eth_getbalance)
 
 
@@ -257,7 +257,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getValidator","params":["7EF
 
 #### chain_createChildChain
 
-Create one child chain
+create one child chain
 
 
 ##### Parameters
