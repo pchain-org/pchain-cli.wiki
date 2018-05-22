@@ -11,6 +11,7 @@ JSON-RPC methods:
 * [tdm_getUnconfirmedValidatorsOperation](#tdm_getunconfirmedvalidatorsoperation)
 * [tdm_getConfirmedValidatorsOperation](#tdm_getconfirmedvalidatorsoperation)
 * [tdm_getValidator](#tdm_getvalidator)
+* [chain_createChildChain](#chain_createChildChain)
 * [eth_getBalance](#eth_getbalance)
 
 
@@ -253,6 +254,47 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getValidator","params":["7EF
 
 
 ***
+
+#### chain_createChildChain
+
+Create one child chain
+
+
+##### Parameters
+
+1. `from`, address - the address who triggers the action
+2. `chainId`, string - chain id 
+
+```js
+params: [
+   "0x7eff122b94897ea5b0e2a9abf47b86337fafebdc",
+   100,
+   10,
+   "join",
+   ""
+]
+```
+
+##### Returns
+
+`hash`, string - the transaction hash
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"chain_createChildChain","params":["0x670969eedf9e3e046a6d6af141e9e7480d59ef9c","child1"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0xadef13..."
+}
+```
+
+***
+
+
 
 #### eth_getBalance
 
