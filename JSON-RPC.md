@@ -235,11 +235,12 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"chain_joinChildChain","params":[
   "result": "0xadef13..."
 }
 ```
+
 ***
 
 #### chain_depositInMainChain
 
-Deposit from the main chain to child chain (step 1). Should be used with chain_depositInChildChain(#chain_depositInChildChain)
+Deposit from the main chain to child chain (step 1). Should be used with chain_depositInChildChain.
 
 ##### Parameters
 
@@ -273,6 +274,41 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"chain_depositInMainChain","param
   "id":1,
   "jsonrpc": "2.0",
   "result": "0x31d6fe..."
+}
+```
+
+***
+
+#### chain_depositInChildChain
+
+Deposit from the main chain to child chain (step 2). Should be used with chain_depositInMainChain
+
+##### Parameters
+
+1. `from`, address - the address who triggers the action
+2. `txHash`, string - Tx Hash of the chain_depositInMainChain rpc
+
+```js
+params: [
+   "0xB3544059698177F14968D29A25AFD0D6D65F4534",
+   "0x31d6fe38869272a821ac7a2b3b00aba9cb486f02cc570895f8f5d2dea8f7b5dc",
+]
+```
+
+##### Returns
+
+`hash`, string - the transaction hash
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"chain_depositInChildChain","params":["0xB3544059698177F14968D29A25AFD0D6D65F4534", "0x31d6fe38869272a821ac7a2b3b00aba9cb486f02cc570895f8f5d2dea8f7b5dc"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0x60c54f..."
 }
 ```
 
