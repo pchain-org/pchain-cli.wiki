@@ -6,6 +6,10 @@ JSON-RPC methods:
 
 * [chain_createChildChain](#chain_createchildchain)
 * [chain_joinChildChain](#chain_joinchildchain)
+* [chain_depositInMainChain](#chain_depositInMainChain)
+* [chain_depositInChildChain](#chain_depositInChildChain)
+* [chain_withdrawFromChildChain](#chain_withdrawFromChildChain)
+* [chain_withdrawFromMainChain](#chain_withdrawFromMainChain)
 
 * [tdm_getBlock](#tdm_getblock)
 * [tdm_getCurrentEpochNumber](#tdm_getcurrentepochnumber)
@@ -229,6 +233,46 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"chain_joinChildChain","params":[
   "id":1,
   "jsonrpc": "2.0",
   "result": "0xadef13..."
+}
+```
+***
+
+#### chain_depositInMainChain
+
+Deposit from the main chain to child chain (step 1). Should be used with chain_depositInChildChain(#chain_depositInChildChain)
+
+##### Parameters
+
+1. `from`, address - the address who triggers the action
+2. `chainId`, string - child chain id
+3. `amount`, hex string - amount of PAI to deposit
+4. `gas`, hex string - gas limit from the request
+5. `gasPrice`, hex string - gas price from the request
+
+```js
+params: [
+   "0xB3544059698177F14968D29A25AFD0D6D65F4534",
+   "pchain_child_0",
+   "0xA968163F0A57B4000000",
+   "0x5208",
+   "0xBA43B7400"
+]
+```
+
+##### Returns
+
+`hash`, string - the transaction hash
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"chain_depositInMainChain","params":["0xB3544059698177F14968D29A25AFD0D6D65F4534", "pchain_child_0", "0xA968163F0A57B4000000", "0x5208", "0xBA43B7400"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0x31d6fe..."
 }
 ```
 
