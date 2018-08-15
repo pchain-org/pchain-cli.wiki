@@ -4,8 +4,8 @@ Default url is http://localhost:6969
 
 JSON-RPC methods:
 
-* [chain_createChildChain](#chain_createChildChain)
-* [chain_joinChildChain](#chain_joinChildChain)
+* [chain_createChildChain](#chain_createchildchain)
+* [chain_joinChildChain](#chain_joinchildchain)
 
 * [tdm_getBlock](#tdm_getblock)
 * [tdm_getCurrentEpochNumber](#tdm_getcurrentepochnumber)
