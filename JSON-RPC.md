@@ -4,7 +4,8 @@ Default url is http://localhost:6969
 
 JSON-RPC methods:
 
-* [chain_createChildChain](#chain_createchildchain)
+* [chain_createChildChain](#chain_createChildChain)
+* [chain_joinChildChain](#chain_joinChildChain)
 
 * [tdm_getBlock](#tdm_getblock)
 * [tdm_getCurrentEpochNumber](#tdm_getcurrentepochnumber)
@@ -144,26 +145,32 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getValidator","params":["7EF
 }
 ```
 
-
 ***
 
 #### chain_createChildChain
 
-create one child chain
+Send an application of Child Chain Creation, save the application into the ChainInfo DB
 
 
 ##### Parameters
 
 1. `from`, address - the address who triggers the action
-2. `chainId`, string - chain id 
+2. `chainId`, string - child chain id
+3. `minValidators`, uint16 - Minimum Validators of the new Child Chain
+4. `minDepositAmount`, hex string - Minimum Deposit PAI of the new Child Chain
+5. `startBlock`, uint64 - Start Block height for launch child chain
+6. `endBlock`, uint64 - End Block height for launch child chain
+7. `gas`, hex string - gas limit from the request
+8. `gasPrice`, hex string - gas price from the request
 
 ```js
 params: [
-   "0x7eff122b94897ea5b0e2a9abf47b86337fafebdc",
-   100,
-   10,
-   "join",
-   ""
+   "0xa349d8a4e35f0c922377168daae653b5c9f1d370",
+   "pchain-child-8",
+   1,
+   "0x152D02C7E14AF6800000",
+   50,
+   10000
 ]
 ```
 
@@ -174,7 +181,7 @@ params: [
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"chain_createChildChain","params":["0x670969eedf9e3e046a6d6af141e9e7480d59ef9c","child1"],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"chain_createChildChain","params":["0xa349d8a4e35f0c922377168daae653b5c9f1d370","pchain-child-8", 1, "0x152D02C7E14AF6800000", 50,10000],"id":1}'
 
 // Result
 {
@@ -186,7 +193,46 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"chain_createChildChain","params"
 
 ***
 
+#### chain_joinChildChain
 
+Send a request to Join the child chain, save the Join Application into the ChainInfo DB, after the blockchain match the criteria of the child chain, chainMgr will load the Child Chain Data from ChainInfo DB then start it
+
+##### Parameters
+
+1. `from`, address - the address who triggers the action
+2. `pubkey`, string - Public Key who triggers the action
+3. `chainId`, string - child chain id
+4. `depositAmount`, hex string - Amount of the Deposit PAI to join the Child Chain
+5. `gas`, hex string - gas limit from the request
+6. `gasPrice`, hex string - gas price from the request
+
+```js
+params: [
+   "0xa349d8a4e35f0c922377168daae653b5c9f1d370",
+   "04A77BB50F7D3993CC6485CAABF8FE1980EDAAE88635A1FCB6EFE577D4C10166F0BA4D9C1AC53461FE3332292DDC8594C92E0E4D2C0CEEE0F74D8D67ACD8E391B1",
+   "pchain-child-8",
+   "0x152D02C7E14AF6800000"
+]
+```
+
+##### Returns
+
+`hash`, string - the transaction hash
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"chain_joinChildChain","params":["0xa349d8a4e35f0c922377168daae653b5c9f1d370","04A77BB50F7D3993CC6485CAABF8FE1980EDAAE88635A1FCB6EFE577D4C10166F0BA4D9C1AC53461FE3332292DDC8594C92E0E4D2C0CEEE0F74D8D67ACD8E391B1", "pchain-child-8", "0x152D02C7E14AF6800000"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0xadef13..."
+}
+```
+
+***
 
 #### eth_getBalance
 
