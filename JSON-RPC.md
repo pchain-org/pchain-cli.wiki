@@ -6,10 +6,10 @@ JSON-RPC methods:
 
 * [chain_createChildChain](#chain_createchildchain)
 * [chain_joinChildChain](#chain_joinchildchain)
-* [chain_depositInMainChain](#chain_depositInMainChain)
-* [chain_depositInChildChain](#chain_depositInChildChain)
-* [chain_withdrawFromChildChain](#chain_withdrawFromChildChain)
-* [chain_withdrawFromMainChain](#chain_withdrawFromMainChain)
+* [chain_depositInMainChain](#chain_depositinmainchain)
+* [chain_depositInChildChain](#chain_depositinchildchain)
+* [chain_withdrawFromChildChain](#chain_withdrawfromchildchain)
+* [chain_withdrawFromMainChain](#chain_withdrawfrommainchain)
 
 * [tdm_getBlock](#tdm_getblock)
 * [tdm_getCurrentEpochNumber](#tdm_getcurrentepochnumber)
@@ -309,6 +309,80 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"chain_depositInChildChain","para
   "id":1,
   "jsonrpc": "2.0",
   "result": "0x60c54f..."
+}
+```
+
+***
+
+#### chain_withdrawFromChildChain
+
+Withdraw from child chain to the main chain (step 1). Should be used with chain_withdrawFromMainChain
+
+##### Parameters
+
+1. `from`, address - the address who triggers the action
+2. `amount`, hex string - amount of PAI to withdraw
+3. `gas`, hex string - gas limit from the request
+4. `gasPrice`, hex string - gas price from the request
+
+```js
+params: [
+   "0xB3544059698177F14968D29A25AFD0D6D65F4534",
+   "0x3F870857A3E0E3800000",
+]
+```
+
+##### Returns
+
+`hash`, string - the transaction hash
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"chain_withdrawFromChildChain","params":["0xB3544059698177F14968D29A25AFD0D6D65F4534", "0x3F870857A3E0E3800000"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0x6ff2ac..."
+}
+```
+
+***
+
+#### chain_withdrawFromMainChain
+
+Withdraw from child chain to the main chain (step 2). Should be used with chain_withdrawFromChildChain
+
+##### Parameters
+
+1. `from`, address - the address who triggers the action
+2. `chainId`, string - child chain id
+3. `txHash`, string - Tx Hash of the chain_withdrawFromChildChain rpc
+
+```js
+params: [
+   "0xB3544059698177F14968D29A25AFD0D6D65F4534",
+   "pchain_child_0",
+   "0x6ff2ac4bb53ef7907bef3219eb3f2684b66df8a22048a80270960f9671ed0007"
+]
+```
+
+##### Returns
+
+`hash`, string - the transaction hash
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"chain_withdrawFromMainChain","params":["0xB3544059698177F14968D29A25AFD0D6D65F4534", "pchain_child_0", "0x6ff2ac4bb53ef7907bef3219eb3f2684b66df8a22048a80270960f9671ed0007"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0xdacc81..."
 }
 ```
 
