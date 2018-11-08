@@ -1,4 +1,4 @@
-Besides the standard [Ethereum JSON RPC](https://github.com/ethereum/wiki/wiki/JSON-RPC), Here lists the RPC APIs of pchain.
+Besides the standard [Ethereum JSON RPC](https://github.com/ethereum/wiki/wiki/JSON-RPC), Here lists the PChain JSON RPC.
 
 Default url is http://localhost:6969
 
