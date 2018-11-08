@@ -1,4 +1,4 @@
-Here lists the rpc APIs of pchain.
+Here lists the RPC APIs of pchain.
 
 Default url is http://localhost:6969
 
