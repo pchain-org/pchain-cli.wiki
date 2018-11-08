@@ -227,12 +227,14 @@ Withdraw from child chain to the main chain (step 2). Should be used with chain_
 ##### Parameters
 
 1. `from`, address - the address who triggers the action
-2. `chainId`, string - child chain id
-3. `txHash`, string - Tx Hash of the chain_withdrawFromChildChain rpc
+2. `amount`, hex string - amount of PAI to withdraw
+3. `chainId`, string - child chain id
+4. `txHash`, string - Tx Hash of the chain_withdrawFromChildChain rpc
 
 ```js
 params: [
    "0xB3544059698177F14968D29A25AFD0D6D65F4534",
+   "0x3F870857A3E0E3800000",
    "pchain_child_0",
    "0x6ff2ac4bb53ef7907bef3219eb3f2684b66df8a22048a80270960f9671ed0007"
 ]
@@ -245,7 +247,7 @@ params: [
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"chain_withdrawFromMainChain","params":["0xB3544059698177F14968D29A25AFD0D6D65F4534", "pchain_child_0", "0x6ff2ac4bb53ef7907bef3219eb3f2684b66df8a22048a80270960f9671ed0007"],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"chain_withdrawFromMainChain","params":["0xB3544059698177F14968D29A25AFD0D6D65F4534", "0x3F870857A3E0E3800000", "pchain_child_0", "0x6ff2ac4bb53ef7907bef3219eb3f2684b66df8a22048a80270960f9671ed0007"],"id":1}'
 
 // Result
 {
