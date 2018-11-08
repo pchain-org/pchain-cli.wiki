@@ -1,4 +1,4 @@
-Here lists the RPC APIs of pchain.
+Besides the standard [Ethereum JSON RPC](https://github.com/ethereum/wiki/wiki/JSON-RPC), Here lists the RPC APIs of pchain.
 
 Default url is http://localhost:6969
 
@@ -29,10 +29,10 @@ Send an application of Child Chain Creation, save the application into the Chain
 
 1. `from`, address - the address who triggers the action
 2. `chainId`, string - child chain id
-3. `minValidators`, uint16 - Minimum Validators of the new Child Chain
+3. `minValidators`, hex string - Minimum Validators of the new Child Chain
 4. `minDepositAmount`, hex string - Minimum Deposit PAI of the new Child Chain
-5. `startBlock`, uint64 - Start Block height for launch child chain
-6. `endBlock`, uint64 - End Block height for launch child chain
+5. `startBlock`, hex string - Start Block height for launch child chain
+6. `endBlock`, hex string - End Block height for launch child chain
 7. `gas`, hex string - gas limit from the request
 8. `gasPrice`, hex string - gas price from the request
 
@@ -40,10 +40,10 @@ Send an application of Child Chain Creation, save the application into the Chain
 params: [
    "0xa349d8a4e35f0c922377168daae653b5c9f1d370",
    "pchain-child-8",
-   1,
+   "0x1",
    "0x152D02C7E14AF6800000",
-   50,
-   10000
+   "0x32",
+   "0x7D0"
 ]
 ```
 
@@ -54,7 +54,7 @@ params: [
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"chain_createChildChain","params":["0xa349d8a4e35f0c922377168daae653b5c9f1d370","pchain-child-8", 1, "0x152D02C7E14AF6800000", 50,10000],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"chain_createChildChain","params":["0xa349d8a4e35f0c922377168daae653b5c9f1d370","pchain-child-8", "0x1", "0x152D02C7E14AF6800000", "0x32","0x7D0"],"id":1}'
 
 // Result
 {
@@ -82,7 +82,7 @@ Send a request to Join the child chain, save the Join Application into the Chain
 ```js
 params: [
    "0xa349d8a4e35f0c922377168daae653b5c9f1d370",
-   "04A77BB50F7D3993CC6485CAABF8FE1980EDAAE88635A1FCB6EFE577D4C10166F0BA4D9C1AC53461FE3332292DDC8594C92E0E4D2C0CEEE0F74D8D67ACD8E391B1",
+  "04A77BB50F7D3993CC6485CAABF8FE1980EDAAE88635A1FCB6EFE577D4C10166F0BA4D9C1AC53461FE3332292DDC8594C92E0E4D2C0CEEE0F74D8D67ACD8E391B1",
    "pchain-child-8",
    "0x152D02C7E14AF6800000"
 ]
