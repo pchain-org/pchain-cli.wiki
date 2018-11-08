@@ -11,6 +11,9 @@ JSON-RPC methods:
 * [chain_withdrawFromChildChain](#chain_withdrawfromchildchain)
 * [chain_withdrawFromMainChain](#chain_withdrawfrommainchain)
 
+* [tdm_voteNextEpoch](#tdm_votenextepoch)
+* [tdm_revealVote](#tdm_revealvote)
+
 * [tdm_getCurrentEpochNumber](#tdm_getcurrentepochnumber)
 * [tdm_getEpoch](#tdm_getepoch)
 * [tdm_getEpochVote](#tdm_getepochvote)
@@ -254,6 +257,73 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"chain_withdrawFromMainChain","pa
   "id":1,
   "jsonrpc": "2.0",
   "result": "0xdacc81..."
+}
+```
+
+***
+
+#### tdm_voteNextEpoch
+
+vote the next epoch
+
+##### Parameters
+
+1. `from`, address - the address who triggers the action
+2. `voteHash`, hex string - hash of the vote
+
+```js
+params: [
+   "0xB3544059698177F14968D29A25AFD0D6D65F4534",
+   "0x123456..."
+]
+```
+
+##### Returns
+
+`hash`, string - the transaction hash
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_voteNextEpoch","params":["0xB3544059698177F14968D29A25AFD0D6D65F4534",
+"0x1234564bb53ef7907bef3219eb3f2684b66df8a22048a80270960f9671ed0007"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0xa4r5b7..."
+}
+```
+
+***
+
+#### tdm_revealVote
+
+reveal the vote
+
+##### Parameters
+
+1. `from`, address - the address who triggers the action
+2. `pubkey`, string - Public Key who triggers the action
+3. `amount`, hex string - the amount of vote
+4. `salt`, string - salt string
+
+##### Returns
+
+`hash`, string - the transaction hash
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_revealVote","params":["0xB3544059698177F14968D29A25AFD0D6D65F4534",
+  "04A77BB50F7D3993CC6485CAABF8FE1980EDAAE88635A1FCB6EFE577D4C10166F0BA4D9C1AC53461FE3332292DDC8594C92E0E4D2C0CEEE0F74D8D67ACD8E391B1", "0x152D02C7E14AF6800000", "tlas"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0xbbr5b7..."
 }
 ```
 
