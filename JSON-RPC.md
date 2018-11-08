@@ -1,4 +1,4 @@
-Here lists the rpc apis pchain supported for cli.
+Here lists the rpc APIs of pchain.
 
 Default url is http://localhost:6969
 
@@ -278,16 +278,15 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getCurrentEpochNumber","para
 {
   "id":1,
   "jsonrpc": "2.0",
-  "result": 0
+  "result": 1
 }
 ```
-
 
 ***
 
 #### tdm_getEpoch
 
-Returns the current epoch info
+Returns the epoch details
 
 ##### Parameters
 
@@ -312,7 +311,45 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getEpoch","params":[1],"id":
 {
   "id":1,
   "jsonrpc": "2.0",
-  "result": "{"number": 0,"reward_per_block": 0,...}"
+  "result": {
+      "number": 0,
+      "reward_per_block": 0,
+      "start_block": 0,
+      "end_block": 2592000,
+      ...
+   }
+}
+```
+
+***
+
+#### tdm_getEpochVote
+
+Returns the votes details of the next epoch
+
+##### Parameters
+
+none
+
+##### Returns
+
+`result`, string - votes detail of the next epoch, such as epoch number, start block, end block, votes
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getEpochVote","params":[],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": {
+      "votes": ...,
+      "start_block": 0,
+      "end_block": 2592000,
+      ...
+   }
 }
 ```
 
