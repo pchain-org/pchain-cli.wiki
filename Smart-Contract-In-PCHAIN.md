@@ -6,7 +6,7 @@ Smart Contract In PCHAIN
 
 2.1Now PCHAIN testnet 1.0 only support solidity version 0.3.0 
 
-https://solidity.readthedocs.io/en/v0.3.0/
+https://solidity.readthedocs.io/en/latest/
 
 3.PCHAIN inherits the RPC of Ethereum
 
@@ -82,7 +82,6 @@ https://github.com/ethereum/web3.js
             console.log(result);
         }
     });
-
 
 
 
