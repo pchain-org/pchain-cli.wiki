@@ -6,10 +6,6 @@ Here are the links to specific contents:
 
 https://github.com/pchain-org/pchain-cli/wiki/Command-line-interface
 
-2, Rpc
-
-https://github.com/pchain-org/pchain-cli/wiki/JSON-RPC
-
-3, Smart Contract In PCHAIN
+2, Smart Contract In PCHAIN
 
 https://github.com/pchain-org/pchain-cli/wiki/Smart-Contract-In-PCHAIN
